@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overdose Vape Club | Premium In-Store Catalog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="age-gate">
+        <div class="age-gate-box">
+            <h2>OVERDOSE VAPE CLUB</h2>
+            <p>تحذير: هذا الموقع يحتوي على منتجات مخصصة للبالغين فقط. يجب أن تكون في سن 18 عامًا أو أكبر للدخول.<br><br>Warning: You must be 18 years or older to access our premium hardware and liquids inventory.</p>
+            <div class="btn-group">
+                <button class="btn btn-verify" onclick="verifyAge()">I am 18 or Older</button>
+                <button class="btn btn-reject" onclick="rejectAge()">Leave</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <div class="logo-container">
+                <div class="logo">Overdose</div>
+                <div class="sub-logo">Vape Club</div>
+            </div>
+            <nav>
+                <button class="nav-link active" onclick="scrollToSec('products')">In-Store Menu</button>
+                <button class="nav-link" onclick="scrollToSec('reviews')">Reviews</button>
+                <button class="nav-link" onclick="scrollToSec('admin')">Manager Login</button>
+                <button class="cart-nav-btn" onclick="toggleCart()">My List (<span id="cart-count">0</span>)</button>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="store-badge">⭐ 5.0 Google Rating (Top Rated Maadi Shop)</div>
+            <h1>Premium Vapes & Liquids</h1>
+            
+            <div class="info-strip">
+                <div class="info-item">📍 Location: <span>Street 9, Hadayek, Maadi</span></div>
+                <div class="info-item">📞 Contact: <span>011 55242838</span></div>
+                <div class="info-item">🕒 Hours: <span>Opens at 3:00 PM</span></div>
+            </div>
+        </section>
+
+        <div class="category-container">
+            <button class="cat-btn active" onclick="filterCategory('all')">All Products</button>
+            <button class="cat-btn" onclick="filterCategory('hardware')">Vape Devices & Pods</button>
+            <button class="cat-btn" onclick="filterCategory('liquids')">E-Liquids & Nic Salts</button>
+            <button class="cat-btn" onclick="filterCategory('tanks')">Tanks & Coils</button>
+        </div>
+
+        <main class="store-container" id="products">
+            <h2 class="section-title" id="menu-title">In-Store Menu & Price Guide</h2>
+            <div class="product-grid" id="product-grid-target">
+                </div>
+        </main>
+
+        <section class="reviews-section" id="reviews">
+            <h2 class="section-title">What Our Club Says</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h4>abdoe m38</h4>
+                            <span>Google Local Reviewer</span>
+                        </div>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                    <p class="review-text">معامله شيك واسعار محترمه</p>
+                    <div class="owner-response">
+                        <h5>Response from Owner:</h5>
+                        <p>ده من ذوق حضرتك يا فندم ❤️🙏</p>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h4>qwer qwer</h4>
+                            <span>Verified Customer</span>
+                        </div>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                    <p class="review-text">تجربة ممتازة وتوصيل سريع جداً في المعادي</p>
+                    <div class="owner-response">
+                        <h5>Response from Owner:</h5>
+                        <p>❤️🙏 ...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="admin">
+            <div class="admin-box">
+                <h3 style="color: var(--accent-color); margin-bottom: 8px;">🔒 Secure Catalog Dashboard</h3>
+                <p>This dynamic live inventory updating terminal is exclusively reserved for the primary owner. Enter your personal verification key to perform menu adjustments.</p>
+                
+                <div style="margin-bottom: 20px;" class="form-group">
+                    <input type="password" id="admin-security-key" placeholder="Enter Owner Secret Key to Unlock Control...">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <input type="text" id="new-item-name" placeholder="Product Title (e.g., Drag 4 Kit)">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="new-item-brand" placeholder="Brand Name (e.g., VOOPOO)">
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="new-item-price" placeholder="Price in EGP (e.g., 2500)">
+                    </div>
+                    <div class="form-group">
+                        <select id="new-item-category">
+                            <option value="hardware">Vape Devices & Pods</option>
+                            <option value="liquids">E-Liquids & Nic Salts</option>
+                            <option value="tanks">Tanks & Coils</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="admin-submit-btn" onclick="createNewProduct()">Authenticate & Add Item</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Overdose Vape Club. Stock Availability Guide — Maadi, Cairo.</p>
+        </footer>
+    </div>
+
+    <div id="cart-panel">
+        <div class="cart-header">
+            <h3>My In-Store Shopping List</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cart-items">
+            <p class="empty-message">Your list is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-price-row">
+                <span>Estimated Total:</span>
+                <span id="cart-total">0 EGP</span>
+            </div>
+            <div class="visit-notice-badge">
+                📍 This is an in-store menu guide. Please visit our branch at Street 9, Maadi to purchase your items!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            if (sessionStorage.getItem('overdoseVerified') === 'true') {
+                bypassAgeGate();
+            }
+            renderStorefront(); 
+        }
+        function verifyAge() {
+            sessionStorage.setItem('overdoseVerified', 'true');
+            bypassAgeGate();
+        }
+        function bypassAgeGate() {
+            document.getElementById('age-gate').style.opacity = '0';
+            document.getElementById('age-gate').style.visibility = 'hidden';
+            document.getElementById('main-content').style.filter = 'none';
+        }
+        function rejectAge() {
+            window.location.href = "https://www.google.com";
+        }
+
+        let productCatalogArray = [
+            { id: 1, name: "Aegis Legend 3 Classic Mod Kit", brand: "GeekVape", category: "hardware", price: 3200, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_0" },
+            { id: 2, name: "XROS 4 Elegant Pod System", brand: "Vaporesso", category: "hardware", price: 1400, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_1" },
+            { id: 3, name: "Caliburn G3 Pro Device", brand: "Uwell", category: "hardware", price: 1350, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_2" },
+            { id: 4, name: "Argus G2 Luxury Pod Kit", brand: "VOOPOO", category: "hardware", price: 1480, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_3" },
+            { id: 5, name: "Cush Man Sweet Mango - 60ml", brand: "Nasty Juice", category: "liquids", price: 750, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_0" },
+            { id: 6, name: "Blue Razz Jam Nic Salt - 30ml", brand: "Pod Juice", category: "liquids", price: 680, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_1" },
+            { id: 7, name: "VCT Original Vanilla Custard Tobacco", brand: "Ripe Vapes", category: "liquids", price: 790, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_2" },
+            { id: 8, name: "Iced Watermelon Blast Sub-Nic", brand: "Ruthless", category: "liquids", price: 720, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_3" },
+            { id: 9, name: "Zeus Sub-Ohm SE Tank Mesh", brand: "GeekVape", category: "tanks", price: 980, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_0" },
+            { id: 10, name: "iTank 2 Turbo Airflow System", brand: "Vaporesso", category: "tanks", price: 1050, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_1" },
+            { id: 11, name: "PnP-X Pod Tank Replacements", brand: "VOOPOO", category: "tanks", price: 600, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_2" },
+            { id: 12, name: "Premium Organic Cotton Threads", brand: "Cotton Bacon", category: "tanks", price: 250, imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_3" }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderStorefront() {
+            const gridTarget = document.getElementById('product-grid-target');
+            gridTarget.innerHTML = ""; 
+
+            let filteredList = productCatalogArray.filter(item => {
+                if (currentFilter === 'all') return true;
+                return item.category === currentFilter;
+            });
+
+            filteredList.forEach(product => {
+                let elementBlock = `
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="${product.imgUrl}" alt="${product.name}" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <span class="brand">${product.brand}</span>
+                            <h3 class="product-name">${product.name}</h3>
+                            <p class="price">${product.price} EGP</p>
+                            <button class="add-to-cart" onclick="addToCart('${product.name.replace(/'/g, "\\'")}', ${product.price})">Add to List</button>
+                        </div>
+                    </div>
+                `;
+                gridTarget.innerHTML += elementBlock;
+            });
+        }
+
+        function filterCategory(catName) {
+            currentFilter = catName;
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderStorefront();
+        }
+
+        function createNewProduct() {
+            const enteredKey = document.getElementById('admin-security-key').value;
+            
+            if (enteredKey !== "Youssef2026") {
+                alert("❌ Authentication Failed: Access Denied. Live catalog simulation modifications are strictly restricted to the authorized owner.");
+                return;
+            }
+
+            const nameInp = document.getElementById('new-item-name').value;
+            const brandInp = document.getElementById('new-item-brand').value;
+            const priceInp = document.getElementById('new-item-price').value;
+            const catInp = document.getElementById('new-item-category').value;
+
+            if(!nameInp || !brandInp || !priceInp) {
+                alert("Please fill out all product parameters to update the in-store layout!");
+                return;
+            }
+
+            let newObj = {
+                id: productCatalogArray.length + 1,
+                name: nameInp,
+                brand: brandInp,
+                category: catInp,
+                price: parseFloat(priceInp),
+                imgUrl: "http://googleusercontent.com/image_collection/image_retrieval/16512105678683025605_0"
+            };
+
+            productCatalogArray.unshift(newObj); 
+            renderStorefront();
+
+            document.getElementById('new-item-name').value = "";
+            document.getElementById('new-item-brand').value = "";
+            document.getElementById('new-item-price').value = "";
+            
+            alert("✨ Successfully verified! Your custom product has been populated live onto the display catalog grid.");
+            document.getElementById('products').scrollIntoView();
+        }
+
+        function scrollToSec(id) {
+            document.getElementById(id).scrollIntoView();
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(l => l.classList.remove('active'));
+            if(event) event.target.classList.add('active');
+        }
+
+        let cartArray = [];
+
+        function toggleCart() {
+            document.getElementById('cart-panel').classList.toggle('open');
+        }
+
+        function addToCart(name, price) {
+            cartArray.push({ name: name, price: price });
+            updateCartUI();
+            if(!document.getElementById('cart-panel').classList.contains('open')) {
+                document.getElementById('cart-panel').classList.add('open');
+            }
+        }
+
+        function removeFromCart(index) {
+            cartArray.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cartArray.length;
+            const container = document.getElementById('cart-items');
+            container.innerHTML = "";
+
+            if (cartArray.length === 0) {
+                container.innerHTML = '<p class="empty-message">Your list is currently empty.</p>';
+                document.getElementById('cart-total').innerText = "0 EGP";
+                return;
+            }
+
+            let totalPrice = 0;
+            cartArray.forEach((item, index) => {
+                totalPrice += item.price;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <p>${item.price} EGP</p>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+                    </div>
+                `;
+            });
+            document.getElementById('cart-total').innerText = `${totalPrice} EGP`;
+        }
+    </script>
+</body>
+</html>
